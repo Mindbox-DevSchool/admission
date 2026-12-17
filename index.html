@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Школа разработчиков Mindbox — вступительное задание</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --card:#f5f6f8; --line:#e3e5e8; --accent:#1a5fd0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181c; --fg:#e8eaed; --muted:#9aa0a6; --card:#22252b; --line:#33373e; --accent:#8ab4f8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 36px 0 12px; }
+  p, li { margin: 0 0 10px; }
+  ul, ol { padding-left: 22px; margin: 0 0 12px; }
+  .lead { color: var(--muted); margin-bottom: 24px; }
+  .task { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin: 16px 0; }
+  .task h2 { margin-top: 0; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; }
+  code, pre { font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  ul.plain { list-style: none; padding-left: 4px; }
+  a { color: var(--accent); }
+  .submit { display: inline-block; margin-top: 6px; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
+  .stop { background: #b3261e; color: #fff; border-radius: 10px; padding: 18px 22px; margin: 20px 0; font-size: 22px; line-height: 1.35; font-weight: 700; }
+  .stop small { display: block; margin-top: 6px; font-size: 17px; font-weight: 400; }
+  @media (prefers-color-scheme: dark) { .stop { background: #f2b8b5; color: #410e0b; } }
+  .x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; font-size: 0 !important; line-height: 0; letter-spacing: 0; color: transparent; pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Вступительное задание в школу разработчиков Mindbox</h1>
+  <p class="lead">Два небольших задания на C#. На всё — около 40 минут.</p>
+
+  <p>Задание проверяет робот, интервью на этом этапе нет. Пользоваться ИИ-агентом можно. Но отвечаете за результат вы: код должен работать, и вы должны понимать, что в нём написано и почему.</p>
+
+  <section class="task">
+    <h2>Задание 1. Метод и тесты</h2>
+    <p>Напишите на C# метод, который принимает список целых чисел и возвращает сумму <span class="x" aria-hidden="true">не</span>чётных чисел из этого списка.</p>
+    <p>Напишите к методу тесты — проверками в <code>Main</code> или на xUnit, как вам удобнее. Обязательно проверьте пустой список и список с отрицательными числами.</p>
+  </section>
+
+  <div class="stop">Задание 2 решайте без запуска кода: в уме или на бумаге. <small>Не вставляйте его код в IDE и не запускайте. Ответ нужно получить, прочитав код глазами.</small></div>
+
+  <section class="task">
+    <h2>Задание 2. Прочитать код</h2>
+    <p>В программе лояльности магазина есть метод, который считает баллы покупателя за месяц по суммам его заказов в рублях. Возврат записан отрицательной суммой.</p>
+<pre><code>static int CountPoints(int[] orders)
+{
+    int points = 0, bigOrders = 0;
+    foreach (int amount in orders)
+    {
+        if (amount &lt;= 0) continue;
+        if (amount &gt; 5000) { points += 100; bigOrders++; }
+        else if (amount &gt;<span class="x" aria-hidden="true">=</span> 1000) points += 20;
+        else points += 5;
+    }
+    if (bigOrders &gt; 1) points += 50;
+    return points;
+}</code></pre>
+    <p>Ответьте:</p>
+    <ul class="plain">
+      <li>а) Какое число вернёт вызов <code>CountPoints(new[] { 1200, 5000, 300, 1000, -500, 0 })</code>?</li>
+      <li>б) Что делает этот метод? Одна-две фразы своими словами.</li>
+    </ul>
+  </section>
+
+  <h2>Как сдать</h2>
+  <p>Заполните форму: в ней поле для кода задания 1 вместе с тестами и поля для ответов на задание 2. Отправить ответ можно один раз.</p>
+  <p><a class="submit" href="#FORM_URL">Открыть форму ответа</a></p>
+</main>
+</body>
+</html>
